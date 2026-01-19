@@ -1,0 +1,105 @@
+menu "Interchip Communication Component"
+
+config INTERCHIP_UART_PORT
+    int "UART Port Number"
+    default 1
+    range 0 2
+    help
+        UART port to use (0-2).
+
+config INTERCHIP_UART_BAUD
+    int "UART Baud Rate"
+    default 460800
+    help
+        Baud rate for UART communication.
+
+config INTERCHIP_UART_TX_PIN
+    int "UART TX Pin"
+    default 17
+    help
+        GPIO pin for UART TX.
+
+config INTERCHIP_UART_RX_PIN
+    int "UART RX Pin"
+    default 16
+    help
+        GPIO pin for UART RX.
+
+choice
+    prompt "Device Type"
+    default INTERCHIP_DEVICE_TYPE_WIFI
+    help
+        Select the device type to set own ID.
+
+config INTERCHIP_DEVICE_TYPE_WIFI
+    bool "WiFi Chip (0x01)"
+
+config INTERCHIP_DEVICE_TYPE_ESPNOW
+    bool "ESPNOW Chip (0x02)"
+
+config INTERCHIP_DEVICE_TYPE_DISPLAY
+    bool "Display Chip (0x03)"
+
+endchoice
+
+config INTERCHIP_DEVICE_OWN_ID
+    hex
+    default 0x01 if INTERCHIP_DEVICE_TYPE_WIFI
+    default 0x02 if INTERCHIP_DEVICE_TYPE_ESPNOW
+    default 0x03 if INTERCHIP_DEVICE_TYPE_DISPLAY
+    help
+        Own Device ID (auto-set from type).
+
+config INTERCHIP_MAX_PAYLOAD
+    int "Max Payload Size"
+    default 240
+    range 100 250
+    help
+        Maximum payload length in bytes.
+
+config INTERCHIP_ACK_TIMEOUT_MS
+    int "ACK Timeout (ms)"
+    default 1000
+    help
+        Timeout for ACK responses.
+
+config INTERCHIP_MAX_RETRIES
+    int "Max Retries"
+    default 3
+    help
+        Maximum retry attempts for failed ACKs.
+
+choice
+    prompt "Log Level"
+    default INTERCHIP_LOG_WARN
+    help
+        Logging verbosity.
+
+config INTERCHIP_LOG_NONE
+    bool "None"
+
+config INTERCHIP_LOG_ERROR
+    bool "Error"
+
+config INTERCHIP_LOG_WARN
+    bool "Warning"
+
+config INTERCHIP_LOG_INFO
+    bool "Info"
+
+config INTERCHIP_LOG_DEBUG
+    bool "Debug"
+
+endchoice
+
+config INTERCHIP_LOG_LEVEL_VALUE
+    int
+    default 0 if INTERCHIP_LOG_NONE
+    default 1 if INTERCHIP_LOG_ERROR
+    default 2 if INTERCHIP_LOG_WARN
+    default 3 if INTERCHIP_LOG_INFO
+    default 4 if INTERCHIP_LOG_DEBUG
+    help
+        Numeric log level (auto-set from selection).
+
+endmenu
