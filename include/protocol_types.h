@@ -107,3 +107,20 @@ typedef struct __attribute__((packed)) {
     int8_t      avg_rssi;           // average network RSSI
     uint16_t    uptime_minutes;     // system uptime
 } system_summary_t;
+
+
+
+typedef struct __attribute__((packed)) {
+    int16_t temp_min_c;  // e.g., 1800 for 18.00°C
+    int16_t temp_max_c;
+    uint8_t humid_min_pct;
+    uint8_t humid_max_pct;
+    uint8_t schedule_count;  // up to 8 daily slots
+    struct { uint16_t start_min; uint16_t end_min; } schedules[8];  // Minutes since midnight
+    uint8_t flags;  // bit0: enabled, bit1: auto-humid, etc.
+} room_program_t;
+
+typedef struct __attribute__((packed)) {
+    uint8_t candidate_count;
+    struct { uint8_t mac[6]; uint8_t type; } candidates[10];  // Max 10 per scan
+} peer_candidates_t;
